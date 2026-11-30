@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bricks &amp; Bounce — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="logo">🧱</span> BRICKS &amp; BOUNCE <span class="tag">physics sandbox</span></div>
+    <div class="stats">
+      <span>Score <b id="score">0</b></span>
+      <span>Best chain <b id="bestChain">0</b></span>
+      <span>Parts <b id="partCount">0</b></span>
+      <span>Dominoes down <b id="dominoCount">0</b></span>
+    </div>
+  </header>
+  <div id="toolbar">
+    <button class="tool active" data-tool="brick" title="Drag to stack bricks">🧱 Brick</button>
+    <button class="tool" data-tool="ball" title="Click to drop a bouncy ball">🔴 Bouncy Ball</button>
+    <button class="tool" data-tool="domino" title="Click to line up dominoes">🟨 Domino</button>
+    <button class="tool" data-tool="pad" title="Bouncy pad — balls rebound hard">🟦 Bounce Pad</button>
+    <button class="tool" data-tool="plank" title="Long wooden plank">🪵 Plank</button>
+    <button class="tool" data-tool="erase" title="Click a part to remove it">🧽 Eraser</button>
+    <span class="sep"></span>
+    <button id="dropBall" class="action">⬇ Drop Ball</button>
+    <button id="trigger" class="action hot">💥 TRIGGER CHAIN!</button>
+    <button id="clearBtn" class="action">🗑 Clear</button>
+    <label class="grav">Gravity <input id="gravity" type="range" min="200" max="1400" value="800"> <span id="gravVal">800</span></label>
+    <label class="grav">Bounce <input id="bounciness" type="range" min="0" max="100" value="70"> <span id="bounceVal">0.70</span></label>
+  </div>
+  <div id="stageWrap">
+    <canvas id="game" width="1280" height="640"></canvas>
+    <div id="hint">Pick a tool, then click / drag on the board to build. Stack a tower, line up dominoes, add a bounce pad — then hit <b>TRIGGER CHAIN!</b> and watch it all tumble.</div>
+    <div id="chainBanner" class="hidden">⛓ CHAIN REACTION! <span id="chainLen">0</span> parts moving!</div>
+    <div id="resultPanel" class="hidden">
+      <h2>🏆 CHAIN COMPLETE!</h2>
+      <p><span id="resultText"></span></p>
+      <button id="againBtn">Build again</button>
+    </div>
+  </div>
+  <footer id="howto">
+    <span><b>Mouse:</b> build &amp; drag parts</span>
+    <span><b>Space:</b> drop ball</span>
+    <span><b>T:</b> trigger chain</span>
+    <span><b>C:</b> clear board</span>
+    <span><b>1–6:</b> switch tool</span>
+    <span class="goal">🎯 Goal: knock down every domino and land a ball in the golden cup for +500!</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
